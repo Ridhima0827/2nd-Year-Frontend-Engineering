@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chessboard</title><style>
+    body {
+        text-align: center;
+        font-family: Arial;
+        background-color: #f2f2f2;
+    }
+
+    #chessboard {
+        width: 400px;
+        height: 400px;
+        margin: 30px auto;
+        border: 3px solid black;
+    }
+
+    .row {
+        display: flex;
+    }
+
+    .white, .black {
+        width: 50px;
+        height: 50px;
+    }
+
+    .white {
+        background-color: #faf8f5;
+    }
+
+    .black {
+        background-color: #777471;
+    }
+</style>
+
+</head>
+<body>
+
+    <h2>Chessboard</h2>
+
+    <div id="chessboard"></div>
+
+    <script>
+        let board = document.getElementById("chessboard");
+
+        for(let i = 0; i < 8; i++) {
+
+            let row = document.createElement("div");
+            row.className = "row";
+
+            for(let j = 0; j < 8; j++) {
+
+                let box = document.createElement("div");
+
+                if((i + j) % 2 == 0) {
+                    box.className = "white";
+                }
+                else {
+                    box.className = "black";
+                }
+
+                row.appendChild(box);
+            }
+
+            board.appendChild(row);
+        }
+    </script>
+
+</body>
+</html>
